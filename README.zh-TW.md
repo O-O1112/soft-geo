@@ -4,8 +4,11 @@
 
 **Soft-Geometric Bento UI/UX Design System** — 為不同網站與產品場合打造的 **多版本主題包（5 Editions）＋ 彈性幾何物理動效（4 Motion Presets）** 開源 React 元件庫與設計 Token 系統。
 
+![soft-geo 封面總覽](docs/assets/cover-hero.png)
+
 - **GitHub 倉儲**：https://github.com/O-O1112/soft-geo
 - **Figma 設計系統主檔**：https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y （29 組母版元件 · 100 個變體樣式）
+- **授權條款**：MIT ([LICENSE](LICENSE))
 
 ---
 
@@ -44,7 +47,9 @@ export function App() {
 
 ---
 
-## 二、四檔彈性物理動畫（Elastic Soft-Geo Kinetics）
+## 二、Foundations 與四檔彈性物理動畫（`src/tokens/motion.css`）
+
+![soft-geo Foundations 設計系統字典](docs/assets/foundations.png)
 
 透過 `soft-geo/motion.css` 驅動 GPU 合成層動態（自動尊重 `prefers-reduced-motion: reduce`）：
 
@@ -55,7 +60,9 @@ export function App() {
 
 ---
 
-## 三、組件分類索引（29 組設計家族 · 46 個匯出 React 元件）
+## 三、組件分類展示架（29 組設計家族 · 46 個匯出 React 元件）
+
+![soft-geo 29 組元件展示架](docs/assets/component-shelf.png)
 
 | 分類目錄 | 檔案 | 包含元件 |
 |---|---|---|
@@ -68,7 +75,15 @@ export function App() {
 
 ---
 
-## 四、開發與指令
+## 四、實戰模板預覽
+
+| 桌機控制中心 | 數據分析與規則工作室 | 精靈、鎖屏彈窗與手機伴侶 |
+|---|---|---|
+| ![桌機控制中心](docs/assets/template-desktop.png) | ![數據分析工作室](docs/assets/template-studio.png) | ![精靈與手機端實機預覽](docs/assets/template-mobile.png) |
+
+---
+
+## 五、開發與指令
 
 ```bash
 npm install

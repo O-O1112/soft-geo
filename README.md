@@ -4,6 +4,8 @@ English | [繁體中文](README.zh-TW.md)
 
 **Soft-Geometric Bento UI/UX Design System** — An open-source React component library, Tailwind CSS v4 theme preset, and Figma token system featuring **5 Scenario Edition Packs** and **4 Elastic Motion Presets** tailored for different websites and product contexts.
 
+![soft-geo Hero Cover](docs/assets/cover-hero.png)
+
 - **GitHub Repository**: https://github.com/O-O1112/soft-geo
 - **Figma Design System**: https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y (29 Component Sets · 100 Variants)
 - **License**: MIT ([LICENSE](LICENSE))
@@ -45,7 +47,9 @@ export function App() {
 
 ---
 
-## 2. Four Elastic Soft-Geo Motion Presets (`src/tokens/motion.css`)
+## 2. Foundations & Four Elastic Motion Presets (`src/tokens/motion.css`)
+
+![soft-geo Foundations Specimen](docs/assets/foundations.png)
 
 GPU-composited CSS animations driven by CSS custom properties (`data-sg-motion`), with built-in `prefers-reduced-motion: reduce` support:
 
@@ -56,7 +60,9 @@ GPU-composited CSS animations driven by CSS custom properties (`data-sg-motion`)
 
 ---
 
-## 3. Categorized Component Inventory (29 Families · 46 React Exports)
+## 3. Categorized Component Showcase (29 Families · 46 React Exports)
+
+![soft-geo 29 Component Sets Showcase Shelf](docs/assets/component-shelf.png)
 
 | Category | Module | Exported Components |
 |---|---|---|
@@ -69,7 +75,15 @@ GPU-composited CSS animations driven by CSS custom properties (`data-sg-motion`)
 
 ---
 
-## 4. Development & Build
+## 4. Real-World Templates Preview
+
+| Desktop Control Hub | Analytics & Rules Studio | Onboarding, Modal & Mobile |
+|---|---|---|
+| ![Desktop Control Hub](docs/assets/template-desktop.png) | ![Analytics & Rules Studio](docs/assets/template-studio.png) | ![Onboarding Modal & Mobile Companion](docs/assets/template-mobile.png) |
+
+---
+
+## 5. Development & Build
 
 ```bash
 npm install
