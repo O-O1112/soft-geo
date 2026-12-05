@@ -1,0 +1,42 @@
+{
+  "designSystem": "soft-geo",
+  "version": "1.1.0",
+  "figmaFileKey": "1Pszy0Kk7LFn0vNYvS0G2Y",
+  "figmaUrl": "https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y",
+  "pages": {
+    "coverFoundations": "0:1",
+    "components": "1:78",
+    "showcaseTemplates": "1:79"
+  },
+  "figmaToReact": {
+    "GeoShapes (9:135)": "GeoShape (src/components/geometry.tsx)",
+    "GeoContainers (9:168)": "GeoContainer (src/components/geometry.tsx)",
+    "MascotCloud (2:134)": "MascotCloud (src/components/geometry.tsx)",
+    "GeoAvatar (9:214)": "GeoAvatar (src/components/geometry.tsx)",
+    "GeoIconButton (9:234)": "GeoIconButton (src/components/geometry.tsx)",
+    "BentoCard (2:56)": "BentoCard (src/components/surfaces.tsx)",
+    "ChipsGeoModal (11:197)": "Chip, GeoModal (src/components/surfaces.tsx)",
+    "GeoNavigation (18:389)": "GeoNavbar, GeoSidebarRail, GeoTabs, GeoBreadcrumbs (src/components/surfaces.tsx)",
+    "GaugeCharts (11:147)": "DonutGauge, SemiArchGauge, SparkBars, WaveBars (src/components/data.tsx)",
+    "DataListsKPI (18:443)": "StatKPI, WeekStrip, ListRow, SkeletonRow (src/components/data.tsx)",
+    "StatusPill (2:35)": "StatusPill (src/components/data.tsx)",
+    "OnboardingStepper (2:105)": "OnboardingStepper (src/components/data.tsx)",
+    "AppUsageBar (2:153)": "AppUsageBar (src/components/data.tsx)",
+    "ButtonPill (2:22)": "ButtonPill (src/components/controls.tsx)",
+    "SelectionControls (9:191)": "SwitchControl, CheckboxControl, RadioControl (src/components/controls.tsx)",
+    "SegmentedToggle (2:46)": "SegmentedToggle (src/components/controls.tsx)",
+    "InputField (2:61)": "InputField (src/components/controls.tsx)",
+    "SliderRuleCard (2:83)": "SliderRuleCard (src/components/controls.tsx)",
+    "AdvancedForms (18:469)": "InputField (error/disabled), PinCodeInput, SelectDropdown (src/components/controls.tsx)",
+    "TooltipToast (11:176)": "GeoTooltip, ToastBanner (src/components/controls.tsx)",
+    "ProgressEmpty (18:490)": "LinearProgress, AlertBanner, EmptyState (src/components/controls.tsx)",
+    "GeoAccordion (26:509)": "GeoAccordion (src/components/extended.tsx)",
+    "GeoDrawer (26:527)": "GeoDrawer (src/components/extended.tsx)",
+    "CommandPalette (26:555)": "CommandPalette (src/components/extended.tsx)",
+    "BentoTablePagination (26:589)": "BentoTable, GeoPagination (src/components/extended.tsx)",
+    "GeoTimeline (26:608)": "GeoTimeline (src/components/extended.tsx)",
+    "DateRangePicker (26:646)": "DateRangePicker (src/components/extended.tsx)",
+    "PopoverMenu (26:656)": "PopoverMenu (src/components/extended.tsx)",
+    "TokenSwatchCard (26:674)": "TokenSwatchCard (src/components/extended.tsx)"
+  }
+}

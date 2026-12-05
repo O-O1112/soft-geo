@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-sg-canvas: var(--sg-bg-canvas);
+  --color-sg-surface: var(--sg-bg-surface);
+  --color-sg-subtle: var(--sg-bg-surface-subtle);
+  --color-sg-navy: var(--sg-bg-navy);
+  --color-sg-navy-elevated: var(--sg-bg-navy-elevated);
+
+  --color-sg-azure: var(--sg-accent-azure);
+  --color-sg-indigo: var(--sg-accent-indigo);
+  --color-sg-mint: var(--sg-accent-mint);
+  --color-sg-coral: var(--sg-accent-coral);
+  --color-sg-amber: var(--sg-accent-amber);
+
+  --font-sans: var(--sg-font-sans);
+
+  --radius-sg-sm: var(--sg-radius-sm);
+  --radius-sg-md: var(--sg-radius-md);
+  --radius-sg-lg: var(--sg-radius-lg);
+  --radius-sg-xl: var(--sg-radius-xl);
+  --radius-sg-2xl: var(--sg-radius-2xl);
+  --radius-sg-pill: var(--sg-radius-pill);
+
+  --shadow-bento: var(--sg-shadow-bento);
+  --shadow-navy: var(--sg-shadow-navy);
+}
+
+@layer base {
+  body {
+    font-family: var(--sg-font-sans);
+    background-color: var(--sg-bg-canvas);
+    color: var(--sg-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+}
