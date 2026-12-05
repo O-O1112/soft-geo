@@ -6,9 +6,45 @@ English | [繁體中文](README.zh-TW.md)
 
 ![soft-geo Hero Cover](docs/assets/cover-hero.png)
 
+- **Live Interactive Demo**: https://o-o1112.github.io/soft-geo/
 - **GitHub Repository**: https://github.com/O-O1112/soft-geo
 - **Figma Design System**: https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y (29 Component Sets · 100 Variants)
 - **License**: MIT ([LICENSE](LICENSE))
+
+---
+
+## Quick Start (30-Second Adoption)
+
+### Option A — One-Line CLI Scaffold (`npx`, copies Tokens + Drop-In CSS into any project)
+
+```bash
+# Interactive mode (choose edition & motion preset)
+npx --yes github:O-O1112/soft-geo init
+
+# Or specify edition & target directory directly
+npx --yes github:O-O1112/soft-geo init --edition=night-ops --motion=elastic --dir=src/soft-geo
+```
+
+### Option B — Install the Full React + TypeScript Library from GitHub
+
+```bash
+npm install github:O-O1112/soft-geo
+```
+
+### Option C — Zero-React Pure CSS Drop-In (`soft-geo/dropin.css`)
+
+Works in plain HTML, Vue, Svelte, or Tauri windows with zero JS bundle:
+
+```html
+<link rel="stylesheet" href="./soft-geo-dropin.css" />
+<body class="sg-canvas" data-sg-edition="creative" data-sg-motion="playful">
+  <div class="sg-bento-navy sg-float">
+    <span class="sg-badge sg-badge-mint">Ready</span>
+    <h2>soft-geo Bento</h2>
+    <button class="sg-pill sg-pill-primary">Get Started</button>
+  </div>
+</body>
+```
 
 ---
 

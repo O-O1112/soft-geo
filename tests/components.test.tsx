@@ -1,3 +1,7 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import {
@@ -177,5 +181,31 @@ describe('soft-geo core, editions, motion & extended components', () => {
     fireEvent.click(screen.getByText('Tokens 字典'));
     expect(screen.getByText('五大場景版本包匯入指南 (Packs Registry)')).toBeInTheDocument();
     expect(screen.getByText('Corner Radii Hierarchy')).toBeInTheDocument();
+  });
+
+  it('ships self-contained pure CSS dropin.css and runnable init CLI', () => {
+    const dropin = fs.readFileSync(path.resolve('src/tokens/dropin.css'), 'utf8');
+    expect(dropin).toContain('.sg-bento');
+    expect(dropin).toContain('.sg-bento-navy');
+    expect(dropin).toContain('.sg-pill-primary');
+    expect(dropin).toContain('[data-sg-edition="night-ops"]');
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'soft-geo-cli-'));
+    try {
+      execFileSync(
+        'node',
+        [path.resolve('bin/cli.mjs'), 'init', '--edition=night-ops', '--motion=playful', `--dir=${tmpDir}`],
+        { stdio: 'pipe' },
+      );
+      expect(fs.existsSync(path.join(tmpDir, 'tokens.css'))).toBe(true);
+      expect(fs.existsSync(path.join(tmpDir, 'motion.css'))).toBe(true);
+      expect(fs.existsSync(path.join(tmpDir, 'edition.css'))).toBe(true);
+      expect(fs.existsSync(path.join(tmpDir, 'soft-geo-dropin.css'))).toBe(true);
+      const html = fs.readFileSync(path.join(tmpDir, 'soft-geo.example.html'), 'utf8');
+      expect(html).toContain('data-sg-edition="night-ops"');
+      expect(html).toContain('data-sg-motion="playful"');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

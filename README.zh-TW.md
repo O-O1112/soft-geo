@@ -6,9 +6,45 @@
 
 ![soft-geo 封面總覽](docs/assets/cover-hero.png)
 
+- **線上即時預覽站（Live Demo）**：https://o-o1112.github.io/soft-geo/
 - **GitHub 倉儲**：https://github.com/O-O1112/soft-geo
 - **Figma 設計系統主檔**：https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y （29 組母版元件 · 100 個變體樣式）
 - **授權條款**：MIT ([LICENSE](LICENSE))
+
+---
+
+## 快速開始（30 秒零門檻套用）
+
+### 方式 A — 一行 CLI 腳手架直接複製進現有專案（無需綁定 npm）
+
+```bash
+# 互動挑選版本包與動效性格
+npx --yes github:O-O1112/soft-geo init
+
+# 或直接指定場合包與輸出資料夾
+npx --yes github:O-O1112/soft-geo init --edition=night-ops --motion=elastic --dir=src/soft-geo
+```
+
+### 方式 B — 從 GitHub 直接安裝完整 React + TypeScript 套件
+
+```bash
+npm install github:O-O1112/soft-geo
+```
+
+### 方式 C — Zero-React 純 CSS 懶人單檔（`soft-geo/dropin.css`）
+
+純 HTML、Vue、Svelte 或 Tauri 頁面只要引入單一 CSS 檔，即可套用所有色彩、圓角、Bento 與動效 class：
+
+```html
+<link rel="stylesheet" href="./soft-geo-dropin.css" />
+<body class="sg-canvas" data-sg-edition="creative" data-sg-motion="playful">
+  <div class="sg-bento-navy sg-float">
+    <span class="sg-badge sg-badge-mint">Ready</span>
+    <h2>soft-geo Bento</h2>
+    <button class="sg-pill sg-pill-primary">立即體驗</button>
+  </div>
+</body>
+```
 
 ---
 

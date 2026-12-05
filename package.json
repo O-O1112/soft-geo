@@ -1,14 +1,25 @@
 {
   "name": "soft-geo",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Soft-Geometric Bento UI/UX Design System — Multi-Edition Theme Packs, Elastic Kinetics & React Components",
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "soft-geo": "./bin/cli.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/O-O1112/soft-geo.git"
   },
-  "keywords": ["design-system", "ui-library", "bento-ui", "soft-geo", "react", "tailwindcss", "figma-tokens"],
+  "keywords": [
+    "design-system",
+    "ui-library",
+    "bento-ui",
+    "soft-geo",
+    "react",
+    "tailwindcss",
+    "figma-tokens"
+  ],
   "main": "./dist-lib/soft-geo.js",
   "module": "./dist-lib/soft-geo.js",
   "types": "./dist-lib/index.d.ts",
@@ -19,6 +30,7 @@
     },
     "./tokens.css": "./src/tokens/tokens.css",
     "./motion.css": "./src/tokens/motion.css",
+    "./dropin.css": "./src/tokens/dropin.css",
     "./tailwind.css": "./src/tokens/tailwind-theme.css",
     "./styles.css": "./dist-lib/soft-geo.css",
     "./packs/focus.css": "./src/packs/focus.css",
@@ -29,6 +41,7 @@
     "./packs/all.css": "./src/packs/all-editions.css"
   },
   "files": [
+    "bin",
     "dist-lib",
     "src/tokens",
     "src/packs",
@@ -50,6 +63,7 @@
     "@tailwindcss/vite": "^4.1.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
