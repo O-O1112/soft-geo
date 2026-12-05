@@ -1,0 +1,23 @@
+/* Edition Pack: Creative SaaS & Playful Brand Landing */
+:root,
+[data-sg-edition="creative"] {
+  --sg-bg-canvas: #FFFBF4;
+  --sg-bg-surface: #FFFFFF;
+  --sg-bg-surface-subtle: #FFF6E8;
+  --sg-bg-navy: #22163B;
+  --sg-bg-navy-elevated: #312154;
+  --sg-text-primary: #22163B;
+  --sg-text-secondary: #6D5F8A;
+  --sg-text-muted: #9F93BA;
+  --sg-text-on-navy: #FFFDF9;
+  --sg-accent-azure: #FF5D73;
+  --sg-accent-indigo: #8B5CF6;
+  --sg-accent-mint: #2DD4BF;
+  --sg-accent-coral: #FF5D73;
+  --sg-accent-amber: #FFB703;
+  --sg-tint-azure: #FFE8EC;
+  --sg-border-subtle: #EFE3D3;
+  --sg-radius-card: 32px;
+  --sg-shadow-bento: 0 12px 30px rgba(34, 22, 59, 0.07);
+  --sg-shadow-navy: 0 18px 38px rgba(34, 22, 59, 0.22);
+}

@@ -353,7 +353,7 @@ export const ShelfPage: React.FC<ShelfPageProps> = ({
                 <GeoBreadcrumbs items={[{ label: '工作台' }, { label: '規則引擎' }, { label: '白名單' }]} />
               </div>
             </div>
-            <GeoSidebarRail activeIndex={railIdx} onSelect={setRailIdx} className="h-[210px]" />
+            <GeoSidebarRail activeIndex={railIdx} onSelect={setRailIdx} />
           </div>
         </RackCard>
       </section>

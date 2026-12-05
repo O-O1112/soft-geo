@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { cn } from '../utils/cn';
 
 export type GeoShapeKind = 'circle' | 'squircle' | 'hex' | 'diamond' | 'star' | 'leaf';
@@ -41,7 +41,11 @@ export const GeoShape: React.FC<GeoShapeProps> = ({
 
   return (
     <div
-      className={cn('inline-flex items-center justify-center select-none shrink-0', className)}
+      className={cn(
+        'inline-flex items-center justify-center select-none shrink-0 sg-anim-press',
+        shape === 'star' && 'sg-anim-star',
+        className,
+      )}
       style={{ width: size, height: size }}
       {...rest}
     >
@@ -127,11 +131,15 @@ export const GeoContainer: React.FC<GeoContainerProps> = ({
     return (
       <div
         className={cn(
-          'relative rounded-[24px] bg-[var(--sg-bg-navy)] text-white p-5 shadow-[var(--sg-shadow-navy)] overflow-hidden',
+          'relative rounded-[24px] bg-[var(--sg-bg-navy)] text-white p-5 shadow-[var(--sg-shadow-navy)] overflow-hidden sg-anim-card',
           className,
         )}
         {...rest}
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/30 to-transparent sg-anim-shimmer"
+        />
         <span className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--sg-bg-canvas)]" />
         <span className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--sg-bg-canvas)]" />
         <div className="border-b border-dashed border-white/20 pb-3 mb-3 flex items-center justify-between">
@@ -147,12 +155,12 @@ export const GeoContainer: React.FC<GeoContainerProps> = ({
     return (
       <div
         className={cn(
-          'sg-arch bg-[var(--sg-accent-azure)] text-white p-6 pt-8 shadow-[var(--sg-shadow-navy)] flex flex-col items-center text-center',
+          'sg-arch bg-[var(--sg-accent-azure)] text-white p-6 pt-8 shadow-[var(--sg-shadow-navy)] flex flex-col items-center text-center sg-anim-card',
           className,
         )}
         {...rest}
       >
-        <div className="w-9 h-9 rounded-full bg-white/25 mb-3 flex items-center justify-center">
+        <div className="w-9 h-9 rounded-full bg-white/25 mb-3 flex items-center justify-center sg-anim-float">
           <span className="w-3.5 h-3.5 rounded-full bg-white" />
         </div>
         {children}
@@ -164,7 +172,7 @@ export const GeoContainer: React.FC<GeoContainerProps> = ({
     return (
       <div
         className={cn(
-          'relative bg-[var(--sg-bg-surface)] text-[var(--sg-text-primary)] p-5 border border-[var(--sg-border-subtle)] shadow-[var(--sg-shadow-bento)]',
+          'relative bg-[var(--sg-bg-surface)] text-[var(--sg-text-primary)] p-5 border border-[var(--sg-border-subtle)] shadow-[var(--sg-shadow-bento)] sg-anim-card',
           className,
         )}
         style={{
@@ -183,11 +191,15 @@ export const GeoContainer: React.FC<GeoContainerProps> = ({
   return (
     <div
       className={cn(
-        'relative rounded-[24px] bg-[var(--sg-bg-surface)] text-[var(--sg-text-primary)] p-5 border border-[var(--sg-border-subtle)] shadow-[var(--sg-shadow-bento)]',
+        'relative rounded-[24px] bg-[var(--sg-bg-surface)] text-[var(--sg-text-primary)] p-5 border border-[var(--sg-border-subtle)] shadow-[var(--sg-shadow-bento)] sg-anim-card',
         className,
       )}
       {...rest}
     >
+      <span
+        aria-hidden="true"
+        className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-[var(--sg-accent-coral)]/45 sg-anim-pulse-ring"
+      />
       <span
         aria-hidden="true"
         className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full bg-[var(--sg-accent-coral)] flex items-center justify-center text-white text-sm font-bold shadow-sm"
@@ -214,27 +226,41 @@ export interface MascotCloudProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: number;
 }
 
-/** Soft-Geo signature geometric Cloud mascot with 4 expressive moods. */
+/** Soft-Geo signature geometric Cloud mascot with breathing float, natural blink & elastic squish. */
 export const MascotCloud: React.FC<MascotCloudProps> = ({
   mood = 'normal',
   size = 84,
   className,
+  onClick,
   ...rest
 }) => {
+  const [squishing, setSquishing] = useState(false);
   const height = Math.round(size * 0.875);
   const fill = MASCOT_BG[mood];
 
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    setSquishing(true);
+    setTimeout(() => setSquishing(false), 480);
+    onClick?.(e);
+  };
+
   return (
     <div
-      className={cn('inline-flex items-center justify-center shrink-0 select-none', className)}
+      className={cn(
+        'inline-flex items-center justify-center shrink-0 select-none sg-anim-float cursor-pointer',
+        squishing && 'sg-anim-squish',
+        className,
+      )}
       role="img"
       aria-label={`SoftGeo mascot ${mood}`}
+      onClick={handleClick}
       {...rest}
     >
       <svg width={size} height={height} viewBox="0 0 96 84" fill="none">
         <path
           d="M24 72C11.8497 72 2 62.1503 2 50C2 39.2 9.8 30.2 20.1 28.4C23.5 14.5 36.1 4 51 4C68.6731 4 83 18.3269 83 36C83 36.5 83 37 82.9 37.5C89.9 40.3 94 47.1 94 55C94 64.3888 86.3888 72 77 72H24Z"
           fill={fill}
+          className="transition-colors duration-200"
         />
         {mood === 'happy' ? (
           <>
@@ -249,10 +275,10 @@ export const MascotCloud: React.FC<MascotCloudProps> = ({
             <rect x="56" y="44" width="5" height="9" rx="2.5" fill="#151D2E" />
           </>
         ) : (
-          <>
+          <g className="sg-anim-blink">
             <rect x="35" y="40" width="6" height="12" rx="3" fill="#151D2E" />
             <rect x="55" y="40" width="6" height="12" rx="3" fill="#151D2E" />
-          </>
+          </g>
         )}
       </svg>
     </div>

@@ -1,0 +1,23 @@
+/* Edition Pack: Editorial Ink (Docs, SaaS Admin & Knowledge Hub) */
+:root,
+[data-sg-edition="editorial"] {
+  --sg-bg-canvas: #F8FAFC;
+  --sg-bg-surface: #FFFFFF;
+  --sg-bg-surface-subtle: #F1F5F9;
+  --sg-bg-navy: #0F172A;
+  --sg-bg-navy-elevated: #1E293B;
+  --sg-text-primary: #0F172A;
+  --sg-text-secondary: #475569;
+  --sg-text-muted: #94A3B8;
+  --sg-text-on-navy: #FFFFFF;
+  --sg-accent-azure: #2563EB;
+  --sg-accent-indigo: #4F46E5;
+  --sg-accent-mint: #14B8A6;
+  --sg-accent-coral: #E11D48;
+  --sg-accent-amber: #D97706;
+  --sg-tint-azure: #DBEAFE;
+  --sg-border-subtle: #CBD5E1;
+  --sg-radius-card: 16px;
+  --sg-shadow-bento: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --sg-shadow-navy: 0 10px 24px rgba(15, 23, 42, 0.16);
+}

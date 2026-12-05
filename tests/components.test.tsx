@@ -16,18 +16,32 @@ import {
   RadioControl,
   SegmentedToggle,
   SliderRuleCard,
+  SoftGeoProvider,
   SwitchControl,
 } from '../src';
 import { App } from '../src/App';
 
-describe('soft-geo core & extended components', () => {
-  it('renders MascotCloud mood aria label and BentoCard surface', () => {
+describe('soft-geo core, editions, motion & extended components', () => {
+  it('renders MascotCloud mood aria label and supports click squish inside BentoCard', () => {
     render(
       <BentoCard surface="navy">
         <MascotCloud mood="happy" />
       </BentoCard>,
     );
-    expect(screen.getByRole('img', { name: 'SoftGeo mascot happy' })).toBeInTheDocument();
+    const mascot = screen.getByRole('img', { name: 'SoftGeo mascot happy' });
+    expect(mascot).toBeInTheDocument();
+    fireEvent.click(mascot);
+    expect(mascot.className).toContain('sg-anim-squish');
+  });
+
+  it('applies edition and motion attributes via SoftGeoProvider', () => {
+    const { container } = render(
+      <SoftGeoProvider edition="night-ops" motion="playful" applyToRoot={false}>
+        <BentoCard>Night Ops</BentoCard>
+      </SoftGeoProvider>,
+    );
+    const wrapper = container.querySelector('[data-sg-edition="night-ops"]');
+    expect(wrapper).toHaveAttribute('data-sg-motion', 'playful');
   });
 
   it('toggles SwitchControl, CheckboxControl, RadioControl and SegmentedToggle', () => {
@@ -145,16 +159,23 @@ describe('soft-geo core & extended components', () => {
     expect(onRange).toHaveBeenCalledWith([10, 10]);
   });
 
-  it('renders Showcase App and switches between Shelf, Templates and Tokens views', () => {
+  it('renders Showcase App and switches Editions, Motions, Templates and Tokens views', () => {
     render(<App />);
     expect(screen.getByText('soft-geo UI / UX')).toBeInTheDocument();
     expect(screen.getByText('GeoShapes')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('Night Ops'));
+    expect(document.documentElement).toHaveAttribute('data-sg-edition', 'night-ops');
+
+    fireEvent.click(screen.getByText('玩味 Playful'));
+    expect(document.documentElement).toHaveAttribute('data-sg-motion', 'playful');
 
     fireEvent.click(screen.getByText('實戰模板'));
     expect(screen.getByText('Template 01 · Full Desktop Control Hub')).toBeInTheDocument();
     expect(screen.getByText('Mobile Companion')).toBeInTheDocument();
 
     fireEvent.click(screen.getByText('Tokens 字典'));
+    expect(screen.getByText('五大場景版本包匯入指南 (Packs Registry)')).toBeInTheDocument();
     expect(screen.getByText('Corner Radii Hierarchy')).toBeInTheDocument();
   });
 });

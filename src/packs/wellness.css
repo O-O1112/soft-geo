@@ -1,0 +1,23 @@
+/* Edition Pack: Wellness & Botanical (Health, Journal & Education) */
+:root,
+[data-sg-edition="wellness"] {
+  --sg-bg-canvas: #F2F7F4;
+  --sg-bg-surface: #FFFFFF;
+  --sg-bg-surface-subtle: #EBF4EE;
+  --sg-bg-navy: #16302B;
+  --sg-bg-navy-elevated: #21453E;
+  --sg-text-primary: #16302B;
+  --sg-text-secondary: #537069;
+  --sg-text-muted: #84A099;
+  --sg-text-on-navy: #F7FBF9;
+  --sg-accent-azure: #10B981;
+  --sg-accent-indigo: #34D399;
+  --sg-accent-mint: #2DD4BF;
+  --sg-accent-coral: #F97316;
+  --sg-accent-amber: #F59E0B;
+  --sg-tint-azure: #D1FAE5;
+  --sg-border-subtle: #D4E4DC;
+  --sg-radius-card: 30px;
+  --sg-shadow-bento: 0 10px 26px rgba(22, 48, 43, 0.06);
+  --sg-shadow-navy: 0 16px 34px rgba(22, 48, 43, 0.18);
+}

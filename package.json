@@ -1,9 +1,14 @@
 {
   "name": "soft-geo",
-  "version": "1.1.0",
-  "description": "Soft-Geometric Bento UI/UX Design System — React components, CSS variables & Figma tokens",
+  "version": "1.2.0",
+  "description": "Soft-Geometric Bento UI/UX Design System — Multi-Edition Theme Packs, Elastic Kinetics & React Components",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/O-O1112/soft-geo.git"
+  },
+  "keywords": ["design-system", "ui-library", "bento-ui", "soft-geo", "react", "tailwindcss", "figma-tokens"],
   "main": "./dist-lib/soft-geo.js",
   "module": "./dist-lib/soft-geo.js",
   "types": "./dist-lib/index.d.ts",
@@ -13,13 +18,22 @@
       "import": "./dist-lib/soft-geo.js"
     },
     "./tokens.css": "./src/tokens/tokens.css",
+    "./motion.css": "./src/tokens/motion.css",
     "./tailwind.css": "./src/tokens/tailwind-theme.css",
-    "./styles.css": "./dist-lib/soft-geo.css"
+    "./styles.css": "./dist-lib/soft-geo.css",
+    "./packs/focus.css": "./src/packs/focus.css",
+    "./packs/creative.css": "./src/packs/creative.css",
+    "./packs/night-ops.css": "./src/packs/night-ops.css",
+    "./packs/wellness.css": "./src/packs/wellness.css",
+    "./packs/editorial.css": "./src/packs/editorial.css",
+    "./packs/all.css": "./src/packs/all-editions.css"
   },
   "files": [
     "dist-lib",
     "src/tokens",
-    "README.md"
+    "src/packs",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite",

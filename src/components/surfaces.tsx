@@ -10,14 +10,14 @@ export interface BentoCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const SURFACE_CLASS: Record<BentoSurface, string> = {
-  light: 'bg-[var(--sg-bg-surface)] text-[var(--sg-text-primary)] shadow-[var(--sg-shadow-bento)]',
+  light: 'bg-[var(--sg-bg-surface)] text-[var(--sg-text-primary)] shadow-[var(--sg-shadow-bento)] border border-[var(--sg-border-subtle)]/70',
   navy: 'bg-[var(--sg-bg-navy)] text-[var(--sg-text-on-navy)] shadow-[var(--sg-shadow-navy)] border border-white/10',
   subtle: 'bg-[var(--sg-bg-surface-subtle)] text-[var(--sg-text-primary)] border border-[var(--sg-border-subtle)]',
 };
 
 const PAD_CLASS = { sm: 'p-4', md: 'p-6', lg: 'p-7' };
 
-/** Primary 28px rounded Soft-Geo Bento container with dual light/navy elevation. */
+/** Primary rounded Soft-Geo Bento container with edition-aware radius and kinetic hover elevation. */
 export const BentoCard: React.FC<BentoCardProps> = ({
   surface = 'light',
   padding = 'md',
@@ -26,7 +26,12 @@ export const BentoCard: React.FC<BentoCardProps> = ({
   ...rest
 }) => (
   <div
-    className={cn('rounded-[28px] transition-shadow', SURFACE_CLASS[surface], PAD_CLASS[padding], className)}
+    className={cn(
+      'rounded-[var(--sg-radius-card,28px)] sg-anim-card',
+      SURFACE_CLASS[surface],
+      PAD_CLASS[padding],
+      className,
+    )}
     {...rest}
   >
     {children}
@@ -123,7 +128,7 @@ export const GeoModal: React.FC<GeoModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-sm rounded-[28px] bg-[var(--sg-bg-surface)] shadow-[var(--sg-shadow-navy)] overflow-hidden border border-[var(--sg-border-subtle)]"
+        className="w-full max-w-sm rounded-[28px] bg-[var(--sg-bg-surface)] shadow-[var(--sg-shadow-navy)] overflow-hidden border border-[var(--sg-border-subtle)] sg-anim-pop"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-20 bg-[var(--sg-tint-azure)] flex items-center justify-around px-8">
@@ -252,11 +257,11 @@ export const GeoSidebarRail: React.FC<GeoSidebarRailProps> = ({
 }) => (
   <aside
     className={cn(
-      'w-[68px] rounded-[24px] bg-[var(--sg-bg-navy)] py-4 px-2.5 flex flex-col items-center justify-between shadow-[var(--sg-shadow-navy)] shrink-0',
+      'w-[68px] rounded-[24px] bg-[var(--sg-bg-navy)] py-3.5 px-2.5 flex flex-col items-center justify-between gap-4 shadow-[var(--sg-shadow-navy)] shrink-0',
       className,
     )}
   >
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-2">
       <MascotCloud size={34} mood="normal" />
       <div className="h-px w-8 bg-white/10 my-1" />
       {items.map((it, idx) => {

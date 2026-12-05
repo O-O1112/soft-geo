@@ -61,7 +61,7 @@ export const DonutGauge: React.FC<DonutGaugeProps> = ({
     <div className="inline-flex flex-col items-center gap-1 select-none">
       <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
         <svg width={size} height={size} viewBox="0 0 96 96" className="-rotate-90">
-          <circle cx="48" cy="48" r={r} fill="none" stroke="#E2E8F0" strokeWidth="11" />
+          <circle cx="48" cy="48" r={r} fill="none" stroke="var(--sg-border-subtle)" strokeWidth="11" />
           <circle
             cx="48"
             cy="48"
@@ -108,7 +108,7 @@ export const SemiArchGauge: React.FC<SemiArchGaugeProps> = ({
           <path
             d="M 16 62 A 46 46 0 0 1 108 62"
             fill="none"
-            stroke="#E2E8F0"
+            stroke="var(--sg-border-subtle)"
             strokeWidth="12"
             strokeLinecap="round"
           />
@@ -143,17 +143,18 @@ export const SparkBars: React.FC<SparkBarsProps> = ({
   height = 76,
 }) => {
   const max = Math.max(...values, 1);
-  const colors = ['#CBD5E1', '#3B5BFF', '#CBD5E1', '#2DD4BF', '#3B5BFF', '#151D2E', '#FB7185'];
+  const colors = ['var(--sg-border-subtle)', 'var(--sg-accent-azure)', 'var(--sg-border-subtle)', 'var(--sg-accent-mint)', 'var(--sg-accent-azure)', 'var(--sg-bg-navy)', 'var(--sg-accent-coral)'];
 
   return (
     <div className="inline-flex items-end gap-2" style={{ height }}>
       {values.map((v, i) => (
         <span
           key={i}
-          className="w-3 rounded-full transition-all duration-300"
+          className="w-3 rounded-full transition-all duration-300 sg-anim-spark"
           style={{
             height: `${Math.max(16, Math.round((v / max) * 100))}%`,
             backgroundColor: colors[i % colors.length],
+            animationDelay: `${i * 55}ms`,
           }}
         />
       ))}
@@ -161,23 +162,24 @@ export const SparkBars: React.FC<SparkBarsProps> = ({
   );
 };
 
-/** Centered vertical equalizer waveform bars. */
+/** Centered vertical equalizer waveform bars with staggered live kinetic wave. */
 export const WaveBars: React.FC<{ values?: number[]; height?: number }> = ({
   values = [26, 52, 82, 58, 98, 64, 78, 44, 26],
   height = 76,
 }) => {
   const max = Math.max(...values, 1);
-  const colors = ['#2DD4BF', '#2DD4BF', '#3B5BFF', '#3B5BFF', '#6E82FF', '#3B5BFF', '#FB7185', '#FB7185', '#CBD5E1'];
+  const colors = ['var(--sg-accent-mint)', 'var(--sg-accent-mint)', 'var(--sg-accent-azure)', 'var(--sg-accent-azure)', 'var(--sg-accent-indigo)', 'var(--sg-accent-azure)', 'var(--sg-accent-coral)', 'var(--sg-accent-coral)', 'var(--sg-border-subtle)'];
 
   return (
     <div className="inline-flex items-center gap-1.5" style={{ height }}>
       {values.map((v, i) => (
         <span
           key={i}
-          className="w-2.5 rounded-full transition-all duration-300"
+          className="w-2.5 rounded-full transition-all duration-300 sg-anim-wave"
           style={{
             height: `${Math.max(18, Math.round((v / max) * 100))}%`,
             backgroundColor: colors[i % colors.length],
+            animationDelay: `${i * 110}ms`,
           }}
         />
       ))}

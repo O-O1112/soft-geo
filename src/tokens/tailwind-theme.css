@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./motion.css";
+@import "../packs/all-editions.css";
 
 @theme {
   --color-sg-canvas: var(--sg-bg-canvas);

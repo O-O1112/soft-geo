@@ -1,17 +1,15 @@
-# soft-geo v1.1.0 建置與驗證紀錄
+# soft-geo v1.2.0 多版本場景包與動效驗證紀錄
 
-- **GitHub 開源儲存庫**：https://github.com/O-O1112/soft-geo (`main` 分支，最新 commit `b777a0b`)
-- **Figma 設計檔**：https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y (`1Pszy0Kk7LFn0vNYvS0G2Y` · **29 組母版 · 100 個變體樣式**)
-- **本地專案路徑**：`C:\Users\liguo\.gemini\antigravity\scratch\soft-geo`
-- **本機 Antigravity Skill**：`C:\Users\liguo\.gemini\config\skills\soft-geo\SKILL.md`
+- **GitHub 開源儲存庫**：https://github.com/O-O1112/soft-geo （`v1.2.0`）
+- **Figma 設計系統主檔**：https://www.figma.com/design/1Pszy0Kk7LFn0vNYvS0G2Y （29 組母版 · 100 變體）
+- **本地路徑**：`C:\Users\liguo\.gemini\antigravity\scratch\soft-geo`
 
-## 已完成項目
-1. **Figma ↔ React 1:1 完整同步（`02 · Components` 新增 SHELF 06）**：
-   - 於 Figma 補繪全 8 組擴充元件（`GeoAccordion`, `GeoDrawer`, `CommandPalette`, `BentoTablePagination`, `GeoTimeline`, `DateRangePicker`, `PopoverMenu`, `TokenSwatchCard`）並更新 Cover 規格指標為 `29 / 100`，`docs/spec/figma-mapping.json` 同步對應全部 29 組。
-2. **React UI 元件庫（46 個具名匯出元件）與展示網站 (`http://localhost:5175/`)**：
-   - 修復 `LinearProgress` 於深海夜藍卡片上的高對比白字樣式 (`dark` prop)。
-3. **驗證與發布結果**：
-   - `npm test` (`vitest run`)：1 檔 **6 項測試全數通過** (`395ms`)。
-   - `npm run build` (`tsc --noEmit && vite build`)：展示站建置成功（`dist/assets/index-Cllv7ouM.js 305.17 kB`）。
-   - `npm run build:lib` (`tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts`)：套件打包成功（`dist-lib/soft-geo.js 65.27 kB`、`dist-lib/soft-geo.css 1.46 kB`）。
-   - GitHub 公開儲存庫 `O-O1112/soft-geo` 建立並推送完成。
+## 本次升級內容
+1. **五大網站場合主題包 (`src/packs/*.css`)**：`focus.css`、`creative.css`、`night-ops.css`、`wellness.css`、`editorial.css`（皆可透過 `soft-geo/packs/*.css` 單獨匯入或由 `<SoftGeoProvider>` 動態切換）。
+2. **四檔彈性物理動畫 (`src/tokens/motion.css`)**：`elastic`、`calm`、`playful`、`off`（含 `prefers-reduced-motion` 自動降階），注入 `MascotCloud` 漂浮眨眼與點擊壓扁、`GeoShape` 星徽旋轉、`GeoContainer` 掃光/脈衝環、`WaveBars`/`SparkBars` 律動、`Switch`/`Checkbox`/`Modal`/`Drawer`/`Toast` 動態反饋。
+3. **開源分類整理**：補齊 MIT `LICENSE`、分類版 `README.md` 與 `package.json` 多入口 `exports`。
+
+## 驗證數據
+- `npm test`：7 項測試全數通過。
+- `npm run build` / `npm run build:lib`：均通過（含 `.d.ts` 宣告與 `dist-lib/soft-geo.css` / `dist-lib/soft-geo.js`）。
+- 瀏覽器實機切換 5 大版本包（含 `Night Ops` 深色模式與 `GeoNavigation` `SidebarRail` 版面修正複驗）與 4 檔動效皆正常無 Console 錯誤。

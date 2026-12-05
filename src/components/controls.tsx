@@ -34,7 +34,7 @@ export const ButtonPill: React.FC<ButtonPillProps> = ({
   <button
     type={type}
     className={cn(
-      'inline-flex items-center justify-center gap-1.5 rounded-full font-bold transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--sg-accent-azure)]/25 disabled:opacity-45 cursor-pointer shrink-0',
+      'inline-flex items-center justify-center gap-1.5 rounded-full font-bold sg-anim-press focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--sg-accent-azure)]/25 disabled:opacity-45 cursor-pointer shrink-0',
       BTN_VARIANT[variant],
       BTN_SIZE[size],
       className,
@@ -74,7 +74,7 @@ export const SwitchControl: React.FC<SwitchControlProps> = ({
     >
       <span
         className={cn(
-          'block w-5 h-5 rounded-full bg-white shadow-xs transition-transform',
+          'block w-5 h-5 rounded-full bg-white shadow-xs transition-transform duration-300 ease-[var(--sg-motion-ease)]',
           checked ? 'translate-x-5' : 'translate-x-0',
         )}
       />
@@ -117,7 +117,7 @@ export const CheckboxControl: React.FC<CheckboxControlProps> = ({
         <span className="w-3 h-0.5 rounded-full bg-white" />
       ) : checked ? (
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="M3 8.5L6.5 12L13 4.5" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M3 8.5L6.5 12L13 4.5" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="sg-anim-check" />
         </svg>
       ) : null}
     </button>
@@ -207,7 +207,7 @@ export const InputField: React.FC<InputFieldProps> = ({
               ? 'bg-[var(--sg-bg-surface)] border-2 border-[var(--sg-accent-coral)] text-[var(--sg-text-primary)]'
               : state === 'focus'
                 ? 'bg-[var(--sg-bg-surface)] border-2 border-[var(--sg-accent-azure)] text-[var(--sg-text-primary)] shadow-[var(--sg-shadow-focus)]'
-                : 'bg-[var(--sg-bg-surface-subtle)] border border-[var(--sg-border-subtle)] text-[var(--sg-text-primary)] focus:bg-white focus:border-2 focus:border-[var(--sg-accent-azure)] focus:shadow-[var(--sg-shadow-focus)]',
+                : 'bg-[var(--sg-bg-surface-subtle)] border border-[var(--sg-border-subtle)] text-[var(--sg-text-primary)] focus:bg-[var(--sg-bg-surface)] focus:border-2 focus:border-[var(--sg-accent-azure)] focus:shadow-[var(--sg-shadow-focus)]',
         )}
         {...rest}
       />
@@ -432,7 +432,7 @@ export const ToastBanner: React.FC<ToastBannerProps> = ({
   return (
     <div
       className={cn(
-        'rounded-[18px] px-3.5 py-2.5 flex items-center justify-between gap-3 border shadow-[var(--sg-shadow-bento)]',
+        'rounded-[18px] px-3.5 py-2.5 flex items-center justify-between gap-3 border shadow-[var(--sg-shadow-bento)] sg-anim-pop',
         dark
           ? 'bg-[var(--sg-bg-navy)] border-white/10 text-white'
           : 'bg-[var(--sg-bg-surface)] border-[var(--sg-border-subtle)] text-[var(--sg-text-primary)]',

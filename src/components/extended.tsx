@@ -109,8 +109,8 @@ export const GeoDrawer: React.FC<GeoDrawerProps> = ({
         className={cn(
           'bg-[var(--sg-bg-surface)] shadow-[var(--sg-shadow-navy)] p-6 flex flex-col gap-4',
           placement === 'right'
-            ? 'w-full max-w-sm h-full rounded-l-[28px]'
-            : 'w-full max-w-lg rounded-t-[32px] max-h-[82vh]',
+            ? 'w-full max-w-sm h-full rounded-l-[28px] sg-anim-drawer-right'
+            : 'w-full max-w-lg rounded-t-[32px] max-h-[82vh] sg-anim-drawer-bottom',
         )}
       >
         {placement === 'bottom' && <span className="w-12 h-1.5 rounded-full bg-[var(--sg-border-subtle)] mx-auto" />}
@@ -179,7 +179,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, c
         aria-modal="true"
         aria-label="Command Palette"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-[26px] bg-[var(--sg-bg-navy)] text-white shadow-[var(--sg-shadow-navy)] border border-white/10 overflow-hidden"
+        className="w-full max-w-md rounded-[26px] bg-[var(--sg-bg-navy)] text-white shadow-[var(--sg-shadow-navy)] border border-white/10 overflow-hidden sg-anim-pop"
       >
         <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-[var(--sg-accent-mint)]" />
