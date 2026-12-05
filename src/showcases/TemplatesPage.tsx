@@ -90,7 +90,7 @@ export const TemplatesPage: React.FC = () => {
                       <div className="text-xs text-slate-400 mt-1">今日心流累積 ／ 目標達成 76%</div>
                     </div>
                   </div>
-                  <LinearProgress label="每日專注進度" value={76} />
+                  <LinearProgress label="每日專注進度" value={76} dark />
                   <div className="flex flex-wrap gap-2.5">
                     <ButtonPill variant="coral">立刻鎖屏</ButtonPill>
                     <ButtonPill variant="primary">加時 +15m</ButtonPill>
@@ -224,7 +224,7 @@ export const TemplatesPage: React.FC = () => {
                   <span className="text-xs font-bold text-[var(--sg-accent-mint)]">78%</span>
                 </div>
                 <div className="sg-tabular text-2xl font-black">1h 32m</div>
-                <LinearProgress label="專注進度" value={76} />
+                <LinearProgress label="專注進度" value={76} dark />
               </BentoCard>
               <div className="grid grid-cols-2 gap-2.5">
                 <BentoCard surface="light" padding="sm" className="flex justify-center">

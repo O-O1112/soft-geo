@@ -462,18 +462,19 @@ export interface LinearProgressProps {
   label: string;
   value: number;
   color?: 'mint' | 'azure' | 'coral';
+  dark?: boolean;
 }
 
 /** Capsule progress bar with percentage readout. */
-export const LinearProgress: React.FC<LinearProgressProps> = ({ label, value, color = 'mint' }) => {
+export const LinearProgress: React.FC<LinearProgressProps> = ({ label, value, color = 'mint', dark = false }) => {
   const clamped = Math.max(0, Math.min(100, value));
   return (
     <div className="space-y-1.5 w-full">
       <div className="flex items-center justify-between text-xs font-bold">
-        <span className="text-[var(--sg-text-primary)]">{label}</span>
-        <span className="sg-tabular text-[var(--sg-accent-azure)]">{clamped}%</span>
+        <span className={dark ? 'text-white' : 'text-[var(--sg-text-primary)]'}>{label}</span>
+        <span className="sg-tabular" style={{ color: dark ? '#6E82FF' : 'var(--sg-accent-azure)' }}>{clamped}%</span>
       </div>
-      <div className="h-3 rounded-full bg-[var(--sg-border-subtle)] overflow-hidden">
+      <div className={cn('h-3 rounded-full overflow-hidden', dark ? 'bg-white/15' : 'bg-[var(--sg-border-subtle)]')}>
         <div
           className="h-full rounded-full transition-all duration-300"
           style={{ width: `${clamped}%`, backgroundColor: SLIDER_COLOR[color] }}
