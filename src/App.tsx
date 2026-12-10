@@ -15,8 +15,10 @@ import {
   SoftGeoEdition,
   SoftGeoMotion,
   SoftGeoProvider,
+  SoftGeoWelcomeModal,
   ToastBanner,
   TokenSwatchCard,
+  VersionSplashBanner,
 } from './index';
 import { ShelfPage } from './showcases/ShelfPage';
 import { TemplatesPage } from './showcases/TemplatesPage';
@@ -29,7 +31,30 @@ export const App: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [showWelcomeOnStartup, setShowWelcomeOnStartup] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('soft-geo-welcome-v15') !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const [welcomeOpen, setWelcomeOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('soft-geo-welcome-v15') !== '0';
+    } catch {
+      return true;
+    }
+  });
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  const handleStartupPref = (checked: boolean) => {
+    setShowWelcomeOnStartup(checked);
+    try {
+      localStorage.setItem('soft-geo-welcome-v15', checked ? '1' : '0');
+    } catch {
+      // Ignore storage failures in sandboxed origins
+    }
+  };
 
   const activeEdition = SOFT_GEO_EDITIONS.find((e) => e.id === edition) ?? SOFT_GEO_EDITIONS[0];
 
@@ -69,9 +94,14 @@ export const App: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h1 className="text-xl font-black tracking-tight">soft-geo UI / UX</h1>
-                  <span className="rounded-full bg-[var(--sg-bg-navy-elevated)] text-[var(--sg-accent-mint)] px-3 py-0.5 text-[11px] font-bold">
-                    v1.2 · 5 Editions + Kinetics
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setWelcomeOpen(true)}
+                    className="rounded-full bg-[var(--sg-bg-navy-elevated)] hover:brightness-110 text-[var(--sg-accent-mint)] px-3 py-0.5 text-[11px] font-bold cursor-pointer transition-all"
+                    title="開啟 Soft-Geo 1.5 版本專屬歡迎畫面"
+                  >
+                    v1.5 · 5 Editions + Kinetics
+                  </button>
                 </div>
                 <p className="text-xs text-slate-300 mt-0.5">
                   多版本場景視覺包（{activeEdition.name} · {activeEdition.scenario}）
@@ -89,6 +119,9 @@ export const App: React.FC = () => {
                   { id: 'tokens', label: 'Tokens 字典' },
                 ]}
               />
+              <ButtonPill size="sm" variant="mint" onClick={() => setWelcomeOpen(true)}>
+                1.5 版本歡迎頁
+              </ButtonPill>
               <ButtonPill size="sm" variant="primary" onClick={() => setCmdOpen(true)}>
                 ⌘K 指令
               </ButtonPill>
@@ -162,14 +195,23 @@ export const App: React.FC = () => {
             </div>
           </BentoCard>
 
-          <div key={replayKey}>
+          <div key={replayKey} className="space-y-5">
             {view === 'shelf' && (
-              <ShelfPage
-                onOpenModal={() => setModalOpen(true)}
-                onOpenDrawer={() => setDrawerOpen(true)}
-                onOpenCmd={() => setCmdOpen(true)}
-                onCopyToast={showToast}
-              />
+              <>
+                <VersionSplashBanner
+                  version="1.5"
+                  allowVariantSwitch
+                  editionLabel="SOFT-GEO · RELEASE 1.5"
+                  subtitle="5 EDITIONS · 4 KINETICS · BENTO SYSTEM"
+                  className="rounded-[var(--sg-radius-card,28px)] shadow-[var(--sg-shadow-navy)] border border-white/10"
+                />
+                <ShelfPage
+                  onOpenModal={() => setModalOpen(true)}
+                  onOpenDrawer={() => setDrawerOpen(true)}
+                  onOpenCmd={() => setCmdOpen(true)}
+                  onCopyToast={showToast}
+                />
+              </>
             )}
 
             {view === 'templates' && <TemplatesPage />}
@@ -281,9 +323,23 @@ export const App: React.FC = () => {
               label: `套用主題包：${ed.name}`,
               onRun: () => selectEdition(ed.id),
             })),
-            { id: 'c4', category: 'Overlay', label: '開啟 GeoModal 休憩彈窗', onRun: () => setModalOpen(true) },
-            { id: 'c5', category: 'Overlay', label: '開啟安裝指南 Drawer', onRun: () => setDrawerOpen(true) },
+            { id: 'c4', category: 'Overlay', label: '開啟 Soft-Geo 1.5 版本歡迎視窗', onRun: () => setWelcomeOpen(true) },
+            { id: 'c5', category: 'Overlay', label: '開啟 GeoModal 休憩彈窗', onRun: () => setModalOpen(true) },
+            { id: 'c6', category: 'Overlay', label: '開啟安裝指南 Drawer', onRun: () => setDrawerOpen(true) },
           ]}
+        />
+
+        <SoftGeoWelcomeModal
+          open={welcomeOpen}
+          onClose={() => setWelcomeOpen(false)}
+          version="1.5"
+          edition={edition}
+          onEditionChange={selectEdition}
+          motion={motion}
+          onMotionChange={setMotion}
+          showOnStartup={showWelcomeOnStartup}
+          onShowOnStartupChange={handleStartupPref}
+          onQuickStart={() => setView('templates')}
         />
 
         {toastMsg && (

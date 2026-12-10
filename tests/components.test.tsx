@@ -21,7 +21,9 @@ import {
   SegmentedToggle,
   SliderRuleCard,
   SoftGeoProvider,
+  SoftGeoWelcomeModal,
   SwitchControl,
+  VersionSplashBanner,
 } from '../src';
 import { App } from '../src/App';
 
@@ -163,12 +165,16 @@ describe('soft-geo core, editions, motion & extended components', () => {
     expect(onRange).toHaveBeenCalledWith([10, 10]);
   });
 
-  it('renders Showcase App and switches Editions, Motions, Templates and Tokens views', () => {
+  it('renders Showcase App with 1.5 Welcome Modal and switches Editions, Motions, Templates and Tokens views', () => {
     render(<App />);
+    expect(screen.getByRole('dialog', { name: 'Soft-Geo 1.5 Welcome' })).toBeInTheDocument();
+    expect(screen.getByText('關於 1.5')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('進入展示站'));
+
     expect(screen.getByText('soft-geo UI / UX')).toBeInTheDocument();
     expect(screen.getByText('GeoShapes')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('Night Ops'));
+    fireEvent.click(screen.getAllByText('Night Ops')[0]);
     expect(document.documentElement).toHaveAttribute('data-sg-edition', 'night-ops');
 
     fireEvent.click(screen.getByText('玩味 Playful'));
@@ -181,6 +187,46 @@ describe('soft-geo core, editions, motion & extended components', () => {
     fireEvent.click(screen.getByText('Tokens 字典'));
     expect(screen.getByText('五大場景版本包匯入指南 (Packs Registry)')).toBeInTheDocument();
     expect(screen.getByText('Corner Radii Hierarchy')).toBeInTheDocument();
+  });
+
+  it('renders VersionSplashBanner with giant 1.5 and switches illustration variants', () => {
+    const onChangeVariant = vi.fn();
+    render(<VersionSplashBanner version="1.5" allowVariantSwitch onVariantChange={onChangeVariant} />);
+    expect(screen.getAllByText('1.5').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByText('極簡鋼筆留白'));
+    expect(onChangeVariant).toHaveBeenCalledWith('vector');
+
+    fireEvent.click(screen.getByText('霓虹流光撞色'));
+    expect(onChangeVariant).toHaveBeenCalledWith('neon');
+  });
+
+  it('switches SoftGeoWelcomeModal tabs and triggers startup checkbox callback', () => {
+    const onShowChange = vi.fn();
+    const onEditionChange = vi.fn();
+    const onMotionChange = vi.fn();
+    render(
+      <SoftGeoWelcomeModal
+        open
+        onClose={() => {}}
+        version="1.5"
+        edition="focus"
+        onEditionChange={onEditionChange}
+        motion="elastic"
+        onMotionChange={onMotionChange}
+        showOnStartup
+        onShowOnStartupChange={onShowChange}
+      />,
+    );
+
+    fireEvent.click(screen.getByText('關於 1.5'));
+    expect(screen.getByText('GitHub 開源套件庫 ↗')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('開始創作'));
+    expect(screen.getByText('Night Ops · AI 與夜間數據面板')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('checkbox', { name: '每次啟動時顯示' }));
+    expect(onShowChange).toHaveBeenCalledWith(false);
   });
 
   it('ships self-contained pure CSS dropin.css and runnable init CLI', () => {

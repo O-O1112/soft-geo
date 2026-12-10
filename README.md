@@ -2,9 +2,15 @@
 
 English | [繁體中文](README.zh-TW.md)
 
-**Soft-Geometric Bento UI/UX Design System** — An open-source React component library, Tailwind CSS v4 theme preset, and Figma token system featuring **5 Scenario Edition Packs** and **4 Elastic Motion Presets** tailored for different websites and product contexts.
+**Soft-Geometric Bento UI/UX Design System (v1.5)** — An open-source React component library, Tailwind CSS v4 theme preset, and Figma token system featuring **5 Scenario Edition Packs**, **4 Elastic Motion Presets**, and the **Inkscape-inspired `1.5` Version Splash & Welcome System**.
 
-![soft-geo Hero Cover](docs/assets/cover-hero.png)
+![Soft-Geo v1.5 Hero Cover](docs/assets/cover-150.png)
+
+### What's New in v1.5
+- **`VersionSplashBanner`**: Wide vector splash banner spotlighting an oversized sculptural **`1.5`** version numeral with 3 switchable art directions (`story`, `vector`, `neon`).
+- **`SoftGeoWelcomeModal`**: Ready-to-use 3-tab startup dialog (`Quick Setup`, `About 1.5`, `Quick Start`) with live edition/motion controls and a `Show on startup` toggle.
+
+![Soft-Geo v1.5 Welcome Dialog](docs/assets/welcome-150.png)
 
 - **Live Interactive Demo**: https://o-o1112.github.io/soft-geo/
 - **GitHub Repository**: https://github.com/O-O1112/soft-geo
@@ -108,6 +114,7 @@ GPU-composited CSS animations driven by CSS custom properties (`data-sg-motion`)
 | **04 · Forms & Feedback** | `src/components/controls.tsx` | `ButtonPill`, `SwitchControl`, `CheckboxControl`, `RadioControl`, `SegmentedToggle`, `InputField`, `PinCodeInput`, `SelectDropdown`, `SliderRuleCard`, `GeoTooltip`, `ToastBanner`, `LinearProgress`, `AlertBanner`, `EmptyState` |
 | **05 · Extended Interactive Kit** | `src/components/extended.tsx` | `GeoAccordion`, `GeoDrawer` (`right` / `bottom` sheet), `CommandPalette` (`⌘K`), `BentoTable`, `GeoPagination`, `GeoTimeline`, `DateRangePicker`, `PopoverMenu`, `TokenSwatchCard` |
 | **06 · Theme & Motion Core** | `src/components/motion.tsx` | `SoftGeoProvider`, `useSoftGeo`, `SOFT_GEO_EDITIONS`, `SOFT_GEO_MOTIONS` |
+| **07 · Version Splash & Welcome** | `src/components/versionSplash.tsx` | `VersionSplashBanner` (`story` / `vector` / `neon`), `SoftGeoWelcomeModal`, `VERSION_SPLASH_VARIANTS` |
 
 ---
 

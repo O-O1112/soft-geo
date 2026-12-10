@@ -8,3 +8,4 @@ export * from './components/surfaces';
 export * from './components/data';
 export * from './components/controls';
 export * from './components/extended';
+export * from './components/versionSplash';

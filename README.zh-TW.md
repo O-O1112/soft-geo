@@ -2,9 +2,15 @@
 
 [English](README.md) | 繁體中文
 
-**Soft-Geometric Bento UI/UX Design System** — 為不同網站與產品場合打造的 **多版本主題包（5 Editions）＋ 彈性幾何物理動效（4 Motion Presets）** 開源 React 元件庫與設計 Token 系統。
+**Soft-Geometric Bento UI/UX Design System（v1.5）** — 為不同網站與產品場合打造的 **多版本主題包（5 Editions）＋ 彈性幾何物理動效（4 Motion Presets）＋ 版本專屬大字歡迎橫幅系統** 開源 React 元件庫與設計 Token 系統。
 
-![soft-geo 封面總覽](docs/assets/cover-hero.png)
+![soft-geo v1.5 封面總覽](docs/assets/cover-150.png)
+
+### v1.5 版本亮點
+- **`VersionSplashBanner`**：向經典開源創意軟體致敬的寬幅向量插畫橫幅，主打 **超大雕塑字樣 `1.5` 專屬版本徽章**，內建 3 款風格（`幾何群島 × 鋼筆`／`極簡鋼筆留白`／`霓虹流光撞色`）即時切換。
+- **`SoftGeoWelcomeModal`**：開箱即用的三分頁歡迎視窗（`快速設定`／`關於 1.5`／`開始創作`），內建 5 大主題與動效即切換及底部「每次啟動時顯示」控制項。
+
+![soft-geo v1.5 歡迎視窗](docs/assets/welcome-150.png)
 
 - **線上即時預覽站（Live Demo）**：https://o-o1112.github.io/soft-geo/
 - **GitHub 倉儲**：https://github.com/O-O1112/soft-geo
@@ -108,6 +114,7 @@ export function App() {
 | **04 · 表單、開關與回饋** | `src/components/controls.tsx` | `ButtonPill`、`SwitchControl`、`CheckboxControl`、`RadioControl`、`SegmentedToggle`、`InputField`、`PinCodeInput`、`SelectDropdown`、`SliderRuleCard`、`GeoTooltip`、`ToastBanner`、`LinearProgress`、`AlertBanner`、`EmptyState` |
 | **05 · 進階互動套件** | `src/components/extended.tsx` | `GeoAccordion`、`GeoDrawer` (Right / BottomSheet)、`CommandPalette` (⌘K)、`BentoTable`、`GeoPagination`、`GeoTimeline`、`DateRangePicker`、`PopoverMenu`、`TokenSwatchCard` |
 | **06 · 版本與動效核心** | `src/components/motion.tsx` | `SoftGeoProvider`、`useSoftGeo`、`SOFT_GEO_EDITIONS`、`SOFT_GEO_MOTIONS` |
+| **07 · 版本專屬歡迎系統** | `src/components/versionSplash.tsx` | `VersionSplashBanner`（3 款插畫風格）、`SoftGeoWelcomeModal`、`VERSION_SPLASH_VARIANTS` |
 
 ---
 
